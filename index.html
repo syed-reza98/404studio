@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>404 Studio — Web & Mobile Apps, Dhaka → Worldwide</title>
+<meta name="description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada. Boring agency not found." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://404studio.dev/" />
+
+<!-- Browser & OS Theme Color -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0C">
+
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="404 Studio" />
+<meta property="og:title" content="404 Studio — Web & Mobile Apps, Dhaka → Worldwide" />
+<meta property="og:description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada. Boring agency not found." />
+<meta property="og:url" content="https://404studio.dev/" />
+<meta property="og:image" content="https://404studio.dev/og-image.png" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="404 Studio — Web & Mobile Apps, Dhaka → Worldwide" />
+<meta name="twitter:description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada." />
+<meta name="twitter:image" content="https://404studio.dev/og-image.png" />
+
+<!-- Google Fonts Preconnect & Display Swap (Optimized weights) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- JSON-LD Structured Data (Google Search Central) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "404 Studio",
+  "url": "https://404studio.dev/",
+  "logo": "https://404studio.dev/logo.png",
+  "image": "https://404studio.dev/og-image.png",
+  "description": "404 Studio builds websites, web apps, and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada.",
+  "email": "afsanchowdhury5@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dhaka",
+    "addressCountry": "BD"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 23.8103,
+    "longitude": 90.4125
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "Bangladesh" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "Canada" }
+  ],
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Studio Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Business Website",
+          "description": "Fast, mobile-first website for small businesses, bilingual Bangla and English."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Flutter Mobile App",
+          "description": "Cross-platform Android and iOS mobile app with local payments and store deployment."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Web App / MVP",
+          "description": "Rapid Next.js and Supabase web applications scoped for early-stage validation."
+        }
+      }
+    ]
+  }
+}
+</script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg: light-dark(#F2F1EA, #0B0B0C);
+    --bg-2: light-dark(#EAE8DD, #121214);
+    --surface: light-dark(#FFFFFF, #17171A);
+    --surface-2: light-dark(#F7F6EF, #1E1E22);
+    --line: light-dark(rgba(12,12,10,.13), rgba(255,255,255,.12));
+    --line-strong: light-dark(rgba(12,12,10,.28), rgba(255,255,255,.22));
+    --ink: light-dark(#131311, #F4F3ED);
+    --ink-2: light-dark(#55554E, #A7A7A0);
+    --ink-3: light-dark(#8A8A80, #6E6E68);
+    --lime: light-dark(#BFEF1F, #C8FF2E);
+    --lime-ink: light-dark(#131311, #10130A);
+    --orange: light-dark(#E8480F, #FF5C28);
+    --radius: 18px;
+  }
+  @supports not (color: light-dark(#fff, #000)){
+    :root{
+      --bg:#0B0B0C;
+      --bg-2:#121214;
+      --surface:#17171A;
+      --surface-2:#1E1E22;
+      --line:rgba(255,255,255,.12);
+      --line-strong:rgba(255,255,255,.22);
+      --ink:#F4F3ED;
+      --ink-2:#A7A7A0;
+      --ink-3:#6E6E68;
+      --lime:#C8FF2E;
+      --lime-ink:#10130A;
+      --orange:#FF5C28;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#F2F1EA;
+        --bg-2:#EAE8DD;
+        --surface:#FFFFFF;
+        --surface-2:#F7F6EF;
+        --line:rgba(12,12,10,.13);
+        --line-strong:rgba(12,12,10,.28);
+        --ink:#131311;
+        --ink-2:#55554E;
+        --ink-3:#8A8A80;
+        --lime:#BFEF1F;
+        --lime-ink:#131311;
+        --orange:#E8480F;
+      }
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:75px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  ::selection{background:var(--lime); color:var(--lime-ink)}
+  .mono{font-family:"JetBrains Mono", ui-monospace, monospace}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  @media(min-width:768px){ .wrap{padding:0 32px} }
+
+  /* ── TOP BAR ─────────────────────────── */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:60px; flex-wrap:nowrap}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:900; letter-spacing:-.02em; font-size:19px; white-space:nowrap; flex-shrink:0}
+  .logo .logo-text{white-space:nowrap}
+  @media(max-width:760px){
+    .logo{font-size:17px}
+    .logo span em{display:none}
+    .status-pill{display:none}
+    .top-cta{font-size:13px; padding:9px 13px}
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:9px; background:var(--lime); color:var(--lime-ink);
+    display:grid; place-items:center; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:13px; letter-spacing:-.04em;
+    transform:rotate(-3deg);
+  }
+  .logo span em{font-style:normal; color:var(--ink-3); font-weight:600}
+  .nav{display:none; gap:26px; font-size:14px; font-weight:600; color:var(--ink-2)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--ink)}
+  @media(min-width:860px){ .nav{display:flex} }
+  .status-pill{
+    display:inline-flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500;
+    border:1px solid var(--line-strong); border-radius:999px; padding:7px 12px; white-space:nowrap;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 0 color-mix(in srgb, var(--lime) 60%, transparent); animation:pulse 2s infinite}
+  @keyframes pulse{ 70%{box-shadow:0 0 0 7px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+  .top-cta{
+    background:var(--ink); color:var(--bg); text-decoration:none; font-weight:800; font-size:14px;
+    padding:10px 16px; border-radius:999px; white-space:nowrap;
+  }
+  .top-cta:hover{background:var(--lime); color:var(--lime-ink)}
+
+  /* ── HERO ────────────────────────────── */
+  .hero{position:relative; padding:56px 0 0; overflow:hidden}
+  .hero-404{
+    position:absolute; right:-30px; top:-18px; font-weight:900; font-size:min(46vw, 430px); line-height:.8;
+    letter-spacing:-.06em; color:transparent; -webkit-text-stroke:1.5px var(--line-strong);
+    opacity:.5; pointer-events:none; user-select:none; z-index:0;
+  }
+  @media(max-width:640px){ .hero-404{font-size:64vw; top:6px; opacity:.35} }
+  .hero-grid{position:relative; z-index:1; display:grid; gap:36px}
+  @media(min-width:960px){ .hero-grid{grid-template-columns:1.25fr .9fr; align-items:end} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px; font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em;
+    color:var(--ink-2); border:1px solid var(--line); background:var(--surface); padding:8px 12px; border-radius:999px;
+  }
+  .eyebrow b{color:var(--ink)}
+  h1{
+    margin:20px 0 0; font-size:clamp(42px, 8.2vw, 92px); line-height:1.04; letter-spacing:-.035em; font-weight:900;
+    text-wrap:balance;
+  }
+  h1 .hl{background:var(--lime); color:var(--lime-ink); padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone; border-radius:4px}
+  h1 .strike{text-decoration:line-through; text-decoration-thickness:.07em; text-decoration-color:var(--orange); color:var(--ink-3)}
+  .hero-sub{margin:22px 0 0; font-size:clamp(17px,2.4vw,20px); line-height:1.55; color:var(--ink-2); max-width:56ch; font-weight:500; text-wrap:pretty}
+  .hero-sub strong{color:var(--ink)}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800; font-size:15px;
+    padding:15px 22px; border-radius:999px; border:1px solid transparent; cursor:pointer; font-family:inherit;
+  }
+  .btn-lime{background:var(--lime); color:var(--lime-ink)}
+  .btn-lime:hover{transform:translateY(-1px)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .hero-proof{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:26px; font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3)}
+  .hero-proof span::before{content:"✓ "; color:var(--ink)}
+
+  /* terminal card */
+  .terminal{
+    background:#0E0F0C; color:#E9F5D8; border-radius:16px; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 24px 60px rgba(0,0,0,.35); overflow:hidden; font-family:"JetBrains Mono",monospace;
+  }
+  @media (prefers-color-scheme: light){ .terminal{box-shadow:0 24px 50px rgba(20,20,10,.18)} }
+  .term-bar{display:flex; align-items:center; gap:7px; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.1); font-size:11px; color:#8B9683}
+  .tdot{width:10px; height:10px; border-radius:50%}
+  .term-body{padding:18px; font-size:13.5px; line-height:1.85; min-height:216px}
+  .term-body .p{color:#C8FF2E}
+  .term-body .dim{color:#8B9683}
+  .term-body .out{color:#E9F5D8}
+  .term-body .warn{color:#FF8A5C}
+  .cursor{display:inline-block; width:8px; height:15px; background:#C8FF2E; vertical-align:-2px; animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .term-foot{display:flex; justify-content:space-between; gap:10px; padding:12px 14px; border-top:1px solid rgba(255,255,255,.1); font-size:11px; color:#8B9683}
+
+  /* marquee */
+  .marquee{margin-top:52px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-2); overflow:hidden}
+  .marquee-track{display:flex; gap:0; width:max-content; animation:scroll 26s linear infinite; padding:13px 0}
+  .marquee-track span{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; letter-spacing:.06em; padding:0 18px; white-space:nowrap; color:var(--ink-2)}
+  .marquee-track span i{font-style:normal; color:var(--orange); padding-right:18px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none} .dot{animation:none} .cursor{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ── SECTIONS ────────────────────────── */
+  section.wrap{padding-top:68px}
+  @media(min-width:768px){ section.wrap{padding-top:88px} }
+  #work, #process, .manifesto, #faq{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 600px;
+  }
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:30px}
+  .sec-tag{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.1em; color:var(--ink-3); margin:0 0 10px}
+  .sec-tag b{color:var(--orange); font-weight:700}
+  h2{margin:0; font-size:clamp(30px,4.6vw,46px); line-height:1.02; letter-spacing:-.03em; font-weight:900; text-wrap:balance}
+  .sec-note{max-width:38ch; color:var(--ink-2); font-size:15.5px; line-height:1.55; margin:0; font-weight:500; text-wrap:pretty}
+
+  /* services */
+  .offers{display:grid; gap:14px}
+  @media(min-width:900px){ .offers{grid-template-columns:repeat(3,1fr)} }
+  .offer{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px 24px;
+    display:flex; flex-direction:column; position:relative;
+  }
+  .offer.featured{border-color:var(--ink); background:var(--surface-2)}
+  .offer-num{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3); display:flex; justify-content:space-between; align-items:center}
+  .offer-badge{background:var(--lime); color:var(--lime-ink); font-family:"JetBrains Mono",monospace; font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:999px; letter-spacing:.04em}
+  .offer h3{margin:16px 0 8px; font-size:24px; letter-spacing:-.02em; font-weight:800; line-height:1.1}
+  .offer p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.55; font-weight:500; text-wrap:pretty}
+  .offer ul{list-style:none; margin:18px 0 20px; padding:16px 0 0; border-top:1px dashed var(--line-strong); display:grid; gap:9px; font-size:14px; font-weight:600}
+  .offer li{display:flex; gap:9px; align-items:baseline}
+  .offer li::before{content:"→"; color:var(--orange); font-weight:800}
+  .offer-meta{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--line); padding-top:16px}
+  .offer-meta .time{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-2)}
+  .offer-meta a{font-weight:800; font-size:14px; text-decoration:underline var(--lime) 2px; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center}
+  .sample-note{margin-top:14px; font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-3)}
+
+  /* markets */
+  .market-box{
+    background:var(--ink); color:var(--bg); border-radius:22px; padding:30px 24px; overflow:hidden; position:relative;
+    box-shadow:0 16px 40px rgba(0,0,0,.25);
+  }
+  @media(min-width:768px){ .market-box{padding:40px} }
+  .market-box .sec-tag{color:color-mix(in srgb, var(--bg) 60%, transparent)}
+  .market-box h2{color:var(--bg)}
+  .toggle{
+    display:grid; grid-template-columns:1fr 1fr; width:100%; max-width:380px;
+    background:color-mix(in srgb, var(--bg) 10%, transparent);
+    border:1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+    border-radius:12px; padding:4px; gap:4px; margin-top:24px;
+  }
+  .toggle button{
+    border:0; cursor:pointer; font-family:inherit; font-weight:700; font-size:13.5px; padding:10px 8px; border-radius:8px;
+    background:transparent; color:color-mix(in srgb, var(--bg) 70%, transparent);
+    display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap;
+    transition:background .15s, color .15s;
+  }
+  .toggle button:hover{color:var(--bg)}
+  .toggle button[aria-pressed="true"]{
+    background:var(--bg); color:var(--ink); font-weight:800;
+    box-shadow:0 2px 8px color-mix(in srgb, var(--bg) 20%, transparent);
+  }
+  .market-grid{display:grid; gap:22px; margin-top:28px}
+  @media(min-width:900px){ .market-grid{grid-template-columns:1.1fr .9fr} }
+  .market-copy{min-height:160px}
+  .market-copy p{margin:0 0 14px; font-size:17px; line-height:1.6; font-weight:500; color:color-mix(in srgb, var(--bg) 82%, transparent)}
+  .market-copy p strong{color:var(--bg)}
+  .market-points{display:grid; gap:10px; margin-top:6px}
+  .market-points div{display:flex; gap:10px; font-size:15px; font-weight:700; align-items:baseline}
+  .market-points div::before{content:"✓"; color:color-mix(in srgb, var(--bg) 85%, transparent); font-weight:900}
+  .clocks{display:grid; gap:12px}
+  .clock-card{
+    background:color-mix(in srgb, var(--bg) 5%, transparent);
+    border:1px solid color-mix(in srgb, var(--bg) 15%, transparent);
+    border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px;
+    box-shadow:0 2px 6px color-mix(in srgb, var(--bg) 5%, transparent);
+  }
+  .clock-card .city{font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.08em; color:color-mix(in srgb, var(--bg) 60%, transparent); font-weight:600}
+  .clock-card .place{font-weight:800; font-size:16.5px; margin-top:3px; color:var(--bg)}
+  .clock-card .time{font-family:"JetBrains Mono",monospace; font-size:23px; font-weight:800; white-space:nowrap; color:var(--bg)}
+  .overlap{
+    font-family:"JetBrains Mono",monospace; font-size:12px; line-height:1.6; color:color-mix(in srgb, var(--bg) 75%, transparent);
+    background:color-mix(in srgb, var(--bg) 4%, transparent);
+    border:1px dashed color-mix(in srgb, var(--bg) 22%, transparent);
+    border-radius:14px; padding:14px 16px;
+  }
+
+  /* work */
+  .work{display:grid; gap:14px}
+  @media(min-width:760px){ .work{grid-template-columns:1fr 1fr} }
+  .case{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; gap:12px}
+  .case-top{display:flex; justify-content:space-between; align-items:center; gap:12px}
+  .case-tags{font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.05em; color:var(--ink-3)}
+  .case-status{font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; border:1px solid var(--line-strong); white-space:nowrap}
+  .case-status.live{border-color:transparent; background:var(--lime); color:var(--lime-ink)}
+  .case h3{margin:0; font-size:23px; font-weight:800; letter-spacing:-.02em}
+  .case p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.55; font-weight:500; text-wrap:pretty}
+  .case-stack{display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:6px}
+  .case-stack span{font-family:"JetBrains Mono",monospace; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--ink-2)}
+  .case-visual{border-radius:12px; border:1px solid var(--line); background:var(--bg-2); padding:14px; font-family:"JetBrains Mono",monospace; font-size:12px; line-height:1.7; color:var(--ink-2); overflow:hidden}
+  .case-visual b{color:var(--ink)}
+  .bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:6px}
+  .bar i{display:block; height:100%; background:var(--lime); border-radius:99px}
+
+  /* process */
+  .steps{display:grid; gap:14px}
+  @media(min-width:900px){ .steps{grid-template-columns:repeat(4,1fr)} }
+  .step{border-top:3px solid var(--ink); padding-top:18px}
+  .step .n{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--orange); font-weight:700}
+  .step h3{margin:10px 0 8px; font-size:19px; font-weight:800; letter-spacing:-.01em}
+  .step p{margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.55; font-weight:500; text-wrap:pretty}
+
+  /* manifesto */
+  .manifesto{display:grid; gap:14px}
+  @media(min-width:900px){ .manifesto{grid-template-columns:1.2fr .8fr} }
+  .mani-big{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:30px 26px}
+  .mani-big p{margin:0; font-size:clamp(21px,3vw,28px); line-height:1.35; font-weight:700; letter-spacing:-.015em; text-wrap:balance}
+  .mani-big p span{color:var(--ink-3)}
+  .mani-side{display:grid; gap:14px}
+  .mani-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .mani-card h3{margin:0 0 8px; font-size:16px; font-weight:800}
+  .mani-card p{margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.55; font-weight:500}
+
+  /* estimator */
+  .estimator{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:28px 24px; display:grid; gap:24px}
+  @media(min-width:900px){ .estimator{grid-template-columns:1fr 1fr; padding:36px} }
+  .est-group{margin-bottom:20px}
+  .est-label{font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.08em; color:var(--ink-3); margin:0 0 10px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    border:1px solid var(--line-strong); background:transparent; color:var(--ink); font-family:inherit; font-weight:700; font-size:14px;
+    padding:11px 16px; border-radius:999px; cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .est-result{border:1px dashed var(--line-strong); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:10px; justify-content:center; background:var(--surface-2)}
+  .est-result .big{font-size:24px; font-weight:900; letter-spacing:-.02em; line-height:1.15}
+  .est-result p{margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.55; font-weight:500}
+  .est-result .mono-line{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3)}
+
+  /* faq */
+  .faq{display:grid; gap:10px}
+  .faq-item{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .faq-q{
+    width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; text-align:left;
+    background:none; border:0; color:var(--ink); font-family:inherit; font-size:16.5px; font-weight:700; padding:19px 20px; cursor:pointer;
+    list-style:none;
+  }
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q::marker{display:none; content:""}
+  .faq-q .plus{font-family:"JetBrains Mono",monospace; font-size:20px; color:var(--orange); flex-shrink:0; transition:transform .2s}
+  .faq-item[open] .plus{transform:rotate(45deg)}
+  .faq-a{padding:0 20px 20px; color:var(--ink-2); font-size:15px; line-height:1.6; font-weight:500; max-width:70ch}
+
+  /* footer cta */
+  .cta{margin-top:84px; background:var(--lime); color:var(--lime-ink); border-radius:26px; padding:44px 26px 36px; position:relative; overflow:hidden}
+  @media(min-width:768px){ .cta{padding:56px 44px 44px} }
+  .cta .mono-tag{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; font-weight:700; opacity:.65}
+  .cta h2{font-size:clamp(36px,6.4vw,68px); color:var(--lime-ink); margin-top:14px}
+  .cta p{margin:18px 0 0; font-size:17px; line-height:1.55; font-weight:600; max-width:52ch; opacity:.85}
+  .cta-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn-dark{background:#111208; color:#F4F3ED; text-decoration:none}
+  .btn-outline-dark{background:transparent; color:var(--lime-ink); border:2px solid rgba(16,19,10,.4); text-decoration:none}
+  .cta-404{position:absolute; right:-16px; bottom:-46px; font-size:200px; font-weight:900; letter-spacing:-.05em; opacity:.12; line-height:1; pointer-events:none}
+  footer{padding:30px 0 44px}
+  .foot-in{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3)}
+  .reveal{opacity:1; transform:none}
+  .reveal.in{opacity:1; transform:none}
+
+  @media(max-width:380px){
+    .eyebrow{font-size:10.5px; padding:6px 10px}
+  }
+
+  /* mobile header — must stay last so it overrides base rules above */
+  @media(max-width:760px){
+    .topbar .status-pill{display:none !important}
+    .topbar .logo{font-size:16px}
+    .topbar .logo span em{display:none}
+    .topbar .top-cta{font-size:13px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center}
+    .topbar-in{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top" aria-label="404 Studio home">
+      <span class="logo-mark">404</span>
+      <span class="logo-text">404 STUDIO <em>/ est. Dhaka</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#offers">Offers</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px">
+      <span class="status-pill"><span class="dot"></span> 2 SLOTS OPEN — NOV</span>
+      <a class="top-cta" href="#start">Start a project →</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-404" aria-hidden="true">404</div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b>ERROR 404</b> · BORING AGENCY NOT FOUND · DHAKA → WORLDWIDE</span>
+        <h1>Your idea isn’t <span class="strike">missing.</span><br>It just hasn’t <span class="hl">shipped</span> yet.</h1>
+        <p class="hero-sub">404 Studio builds <strong>websites, web apps, and Flutter apps</strong> for businesses in Bangladesh and SMBs in the US &amp; Canada. One senior builder, fixed scope, weekly demos — no account-manager telephone game.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#start">Let us cook — start a project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#work">See what’s shipped ↓</a>
+        </div>
+        <div class="hero-proof">
+          <span>Fixed quote before we start</span>
+          <span>Demo every week</span>
+          <span>You own the code</span>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Terminal showing a typical 404 Studio project run">
+        <div class="term-bar">
+          <span class="tdot" style="background:#FF5F57"></span>
+          <span class="tdot" style="background:#FEBC2E"></span>
+          <span class="tdot" style="background:#28C840"></span>
+          <span style="margin-left:6px">404-studio — zsh</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div><span class="p">➜ ~</span> <span class="out">npx create-something-real</span></div>
+          <div class="dim">resolving “agency that ghosts you”… <span class="warn">not found (404)</span></div>
+          <div><span class="p">➜ ~</span> <span class="out">studio ship --client="your business"</span></div>
+          <div class="dim">✓ scope locked &nbsp;✓ fixed quote &nbsp;✓ demo friday</div>
+          <div><span class="p">➜ ~</span> <span class="out">status</span></div>
+          <div class="out">building… no cap, just commits <span class="cursor"></span></div>
+        </div>
+        <div class="term-foot"><span>main* · 0 agency layers</span><span>DHAKA / REMOTE</span></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span><i>✦</i>FLUTTER APPS</span><span><i>✦</i>NEXT.JS WEB APPS</span><span><i>✦</i>BUSINESS WEBSITES</span><span><i>✦</i>SUPABASE</span><span><i>✦</i>MVPs IN WEEKS</span><span><i>✦</i>DHAKA → TORONTO → NYC</span><span><i>✦</i>FIXED QUOTES</span><span><i>✦</i>NO GHOSTING</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFERS -->
+  <section id="offers" class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag"><b>01</b> — WHAT WE BUILD</p>
+        <h2>Three offers.<br>No menu of 40 services.</h2>
+      </div>
+      <p class="sec-note">Packaged, scoped, and priced up front. If it’s not one of these three, we’ll tell you straight — and point you to someone better for it.</p>
+    </div>
+
+    <div class="offers">
+      <article class="offer">
+        <div class="offer-num"><span>OFFER / 01</span><span>WEB</span></div>
+        <h3>Business Website</h3>
+        <p>A site that makes a small business look like the obvious choice — fast, mobile-first, and built to get enquiries, not just compliments.</p>
+        <ul>
+          <li>Up to 6 pages + contact / booking flow</li>
+          <li>Bangla + English ready</li>
+          <li>WhatsApp &amp; Messenger chat built in</li>
+          <li>Google Maps, reviews &amp; basic SEO</li>
+        </ul>
+        <div class="offer-meta"><span class="time">⏱ 2–3 WEEKS</span><a href="#start">Scope mine →</a></div>
+      </article>
+
+      <article class="offer featured">
+        <div class="offer-num"><span>OFFER / 02</span><span class="offer-badge">MOST BOOKED</span></div>
+        <h3>Mobile App — Flutter</h3>
+        <p>One codebase, Android + iOS. The same stack behind our client apps in production — designed for real users on real (cheap) phones.</p>
+        <ul>
+          <li>Android + iOS from one codebase</li>
+          <li>Login, payments (bKash / cards), push</li>
+          <li>Admin panel included</li>
+          <li>Play Store + App Store submission handled</li>
+        </ul>
+        <div class="offer-meta"><span class="time">⏱ 4–6 WEEKS</span><a href="#start">Scope mine →</a></div>
+      </article>
+
+      <article class="offer">
+        <div class="offer-num"><span>OFFER / 03</span><span>WEB APP</span></div>
+        <h3>Web App / MVP</h3>
+        <p>Got a SaaS or internal-tool idea? We cut it to the smallest version that proves people want it — then build exactly that. Nothing more.</p>
+        <ul>
+          <li>Next.js + Supabase stack</li>
+          <li>Auth, database &amp; payments wired</li>
+          <li>Scope doc you keep either way</li>
+          <li>Built to scale past the MVP</li>
+        </ul>
+        <div class="offer-meta"><span class="time">⏱ 3–5 WEEKS</span><a href="#start">Scope mine →</a></div>
+      </article>
+    </div>
+    <p class="sample-note">// SAMPLE DESIGN — final package pricing is set per market after a 30-min scoping call. Fixed quote, always in writing, before any build starts.</p>
+  </section>
+
+  <!-- MARKETS -->
+  <section class="wrap reveal">
+    <div class="market-box">
+      <p class="sec-tag"><b>02</b> — TWO MARKETS, ONE STUDIO</p>
+      <h2>Same studio.<br>Two home grounds.</h2>
+
+      <div class="toggle" role="group" aria-label="Choose your market">
+        <button id="btnBD" aria-pressed="true">🇧🇩 Bangladesh</button>
+        <button id="btnINT" aria-pressed="false">🌎 US &amp; Canada</button>
+      </div>
+
+      <div class="market-grid">
+        <div class="market-copy" id="marketCopy">
+          <p id="marketLead"><strong>For businesses in Bangladesh:</strong> you get a builder who speaks your language — literally. Bangla on the call, bKash in the checkout, prices in taka, and meetings in your timezone.</p>
+          <div class="market-points" id="marketPoints">
+            <div>Quote in BDT, fixed before we start</div>
+            <div>bKash / Nagad payments built into your app</div>
+            <div>Support on Dhaka time — no 12-hour reply lag</div>
+          </div>
+        </div>
+        <div>
+          <div class="clocks">
+            <div class="clock-card">
+              <div><div class="city">LOCAL — STUDIO</div><div class="place">Dhaka, Bangladesh</div></div>
+              <div class="time" id="clockDhaka">--:--</div>
+            </div>
+            <div class="clock-card">
+              <div><div class="city">CLIENTS — EAST</div><div class="place">Toronto, Canada</div></div>
+              <div class="time" id="clockToronto">--:--</div>
+            </div>
+            <div class="overlap" id="overlapNote">↳ Overlap window: Dhaka evenings = Toronto mornings. That’s when demos and calls happen — planned, not accidental.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag"><b>03</b> — RECEIPTS</p>
+        <h2>Not mockups.<br>Things that shipped.</h2>
+      </div>
+      <p class="sec-note">The studio is new. The building isn’t. These are real products and client builds from the founder’s own work — the same hands build yours.</p>
+    </div>
+
+    <div class="work">
+      <article class="case">
+        <div class="case-top"><span class="case-tags">CLIENT APP · FLUTTER</span><span class="case-status">IN BUILD</span></div>
+        <h3>Shondhaan — service booking app</h3>
+        <p>A paying client’s Flutter app, built knowledge-first from their existing web platform: real API contracts, auth flow, and business rules extracted before a line of UI was written.</p>
+        <div class="case-visual"><b>scope.lock</b> — API contracts ✓ · auth flow ✓ · gap analysis ✓<div class="bar"><i style="width:72%"></i></div><span style="font-size:11px">build progress — demo builds shared weekly</span></div>
+        <div class="case-stack"><span>Flutter</span><span>Riverpod</span><span>REST API</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-tags">PRODUCT · AI / ED-TECH</span><span class="case-status live">● LIVE BUILD</span></div>
+        <h3>SheraTutor — AI board examiner</h3>
+        <p>An AI tutoring platform for Bangladeshi students: RAG over the national curriculum, Bangla maths fine-tuning, and a study-material playground. Built and run by the studio’s founder as co-founder &amp; CEO.</p>
+        <div class="case-stack"><span>Next.js</span><span>Supabase</span><span>RAG</span><span>Bangla LLM</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-tags">PRODUCT · LIVE COMMERCE</span><span class="case-status live">● LIVE BUILD</span></div>
+        <h3>LiveSold — live-selling copilot</h3>
+        <p>A copilot for Facebook live sellers: comment orders parsed in real time, stock tallies, payment links, and courier exports for Steadfast, Pathao, and RedX.</p>
+        <div class="case-stack"><span>Next.js</span><span>Meta API</span><span>Supabase</span><span>Realtime</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><span class="case-tags">PRODUCT · ERP</span><span class="case-status">IN BUILD</span></div>
+        <h3>Print OS — print-shop ERP</h3>
+        <p>An ERP-style operations app for a printing business: work orders, billing, and delivery tracking — born from running the real thing on paper and spreadsheets first.</p>
+        <div class="case-stack"><span>TypeScript</span><span>Next.js</span><span>Appwrite</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag"><b>04</b> — HOW IT WORKS</p>
+        <h2>Locked in,<br>start to ship.</h2>
+      </div>
+      <p class="sec-note">Solo-first on purpose: you talk to the person building your product. No handoffs, no “let me check with the team.”</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 01</span><h3>The DM</h3><p>A 30-minute call. You talk, we ask the annoying questions early. If we’re not the right fit, we say so on this call — not after an invoice.</p></div>
+      <div class="step"><span class="n">STEP 02</span><h3>The scope doc</h3><p>Everything in writing: screens, features, timeline, fixed price. The doc is yours even if you walk away. No scope creep, either direction.</p></div>
+      <div class="step"><span class="n">STEP 03</span><h3>Build in the open</h3><p>A working demo every Friday. You react to something real, not a status email that says “80% done” for three weeks.</p></div>
+      <div class="step"><span class="n">STEP 04</span><h3>Ship + support</h3><p>Launch, store submission, handover, and 30 days of bug-fix support included. Then an optional care plan — your call, no lock-in.</p></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="wrap reveal">
+    <div class="manifesto">
+      <div class="mani-big">
+        <p>Most agencies sell you a team and hand you a junior. <span>404 Studio is the opposite trade:</span> fewer projects, one senior builder, and a name that’s a bug report — <span>because we’d rather be found fixing the thing than hiding behind a brand.</span></p>
+      </div>
+      <div class="mani-side">
+        <div class="mani-card"><h3>Why “404”?</h3><p>Every business owner has hit a dead end with tech — the freelancer who vanished, the app that never launched. 404 is the error. We’re what you find after it.</p></div>
+        <div class="mani-card"><h3>The honest bit</h3><p>This studio takes 2 projects at a time, max. That’s not scarcity marketing — it’s one person’s actual calendar. When slots are full, there’s a waitlist, not a sales pitch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR -->
+  <section class="wrap reveal" id="start">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag"><b>05</b> — ROUGH SCOPE CHECK</p>
+        <h2>What are<br>we building?</h2>
+      </div>
+      <p class="sec-note">Tap through for a realistic timeline read. The actual quote comes after the scoping call — in writing, fixed, no hourly meter running.</p>
+    </div>
+    <div class="estimator">
+      <div>
+        <div class="est-group">
+          <p class="est-label">I NEED A…</p>
+          <div class="chips" id="typeChips">
+            <button class="chip" data-type="website" aria-pressed="true">Business website</button>
+            <button class="chip" data-type="app" aria-pressed="false">Mobile app</button>
+            <button class="chip" data-type="mvp" aria-pressed="false">Web app / MVP</button>
+          </div>
+        </div>
+        <div class="est-group">
+          <p class="est-label">MY BUSINESS IS IN…</p>
+          <div class="chips" id="marketChips">
+            <button class="chip" data-mkt="bd" aria-pressed="true">Bangladesh</button>
+            <button class="chip" data-mkt="int" aria-pressed="false">US / Canada</button>
+          </div>
+        </div>
+        <a class="btn btn-lime" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Book the 30-min scoping call →</a>
+      </div>
+      <div class="est-result" aria-live="polite">
+        <div class="mono-line" id="estCode">$ estimate --type=website --market=bd</div>
+        <div class="big" id="estBig">2–3 weeks, one fixed quote.</div>
+        <p id="estText">A focused marketing site with an enquiry flow. You’ll get the scope doc within 48 hours of our call — pages, copy needs, and the exact price. Payment split: advance to start, balance at launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap reveal">
+    <div class="sec-head">
+      <div>
+        <p class="sec-tag"><b>06</b> — REAL QUESTIONS</p>
+        <h2>Before<br>you ask.</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details class="faq-item" name="faq">
+        <summary class="faq-q"><span>Is it really just one person?</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Right now, yes — by design. 404 Studio is solo-first and revenue-funded: no hires until client work pays for them. You get the founder on every call and every commit. For anything outside the three offers (e.g. native-only features, heavy 3D), we’ll refer you out instead of faking it.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary class="faq-q"><span>How does pricing work across two markets?</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Two price floors, same quality bar. Bangladesh clients are quoted in BDT with local payment rails; US &amp; Canada clients in USD with card/invoice payment. Either way: fixed quote in writing after a 30-minute scoping call — never an hourly meter.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary class="faq-q"><span>I’m in Toronto / New York — won’t the timezone kill us?</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">It’s planned around, not suffered through. Dhaka evenings overlap North American mornings — that’s the standing demo and call window. Everything else is async with a Friday working demo, so you’re never waiting on a reply to know where things stand.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary class="faq-q"><span>Who owns the code and the design files?</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">You do. Full repo, design files, store accounts, and domains are handed over in your name at launch. No hostage situations, no “maintenance” ransom to get your own product back.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary class="faq-q"><span>Why should I trust a studio named after an error?</span><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="faq-a">Fair question. Because the receipts are on this page: a paying client app in build, and three products the founder built and runs himself. Start with the smallest offer, judge the Friday demos, and let the work argue.</div>
+      </details>
+    </div>
+
+    <div class="cta">
+      <span class="mono-tag">STATUS: 200 OK — WHEN YOU’RE READY</span>
+      <h2>Stop hitting<br>refresh on that idea.</h2>
+      <p>Two project slots for November. One call, one scope doc, one fixed quote. If we’re not the fit, you still keep the doc.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Start a project →</a>
+        <a class="btn btn-outline-dark" href="#work">Check the receipts first</a>
+      </div>
+      <div class="cta-404" aria-hidden="true">404</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 404 STUDIO — DHAKA, BANGLADESH</span>
+    <span>PAGE STATUS: FOUND ✓</span>
+    <span>BUILT BY THE STUDIO, OBVIOUSLY</span>
+  </div>
+</footer>
+
+<script>
+  // duplicate marquee content for seamless loop
+  (function(){
+    var t = document.getElementById('marqueeTrack');
+    t.innerHTML += t.innerHTML;
+  })();
+
+  // live clocks — Dhaka & Toronto
+  function tick(){
+    try{
+      var fmt = function(tz){ return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}); };
+      document.getElementById('clockDhaka').textContent = fmt('Asia/Dhaka').format(new Date()) + ' BST';
+      document.getElementById('clockToronto').textContent = fmt('America/Toronto').format(new Date()) + ' ET';
+    }catch(e){}
+  }
+  tick(); setInterval(tick, 30000);
+
+  // market toggle
+  var MARKETS = {
+    bd: {
+      lead: '<strong>For businesses in Bangladesh:</strong> you get a builder who speaks your language — literally. Bangla on the call, bKash in the checkout, prices in taka, and meetings in your timezone.',
+      points: ['Quote in BDT, fixed before we start','bKash / Nagad payments built into your app','Support on Dhaka time — no 12-hour reply lag'],
+      overlap: '↳ You’re on studio time. Calls and demos run on Dhaka hours — same-day replies, no timezone maths at all.'
+    },
+    int: {
+      lead: '<strong>For SMBs in the US &amp; Canada:</strong> senior-level building at a Dhaka cost base, with a founder who has run North-American client pipelines for years. English-first, async-friendly, demos on your Friday morning.',
+      points: ['Quote in USD, fixed before we start — no hourly billing','Friday demo lands in your inbox, every week','You own the repo, store accounts &amp; domain from day one'],
+      overlap: '↳ Overlap window: Dhaka evenings = Toronto / New York mornings. That’s when demos and calls happen — planned, not accidental.'
+    }
+  };
+  function setMarket(m){
+    var d = MARKETS[m];
+    document.getElementById('btnBD').setAttribute('aria-pressed', m==='bd' ? 'true':'false');
+    document.getElementById('btnINT').setAttribute('aria-pressed', m==='int' ? 'true':'false');
+    document.getElementById('marketLead').innerHTML = d.lead;
+    document.getElementById('marketPoints').innerHTML = d.points.map(function(p){ return '<div>'+p+'</div>'; }).join('');
+    document.getElementById('overlapNote').textContent = d.overlap;
+  }
+  document.getElementById('btnBD').addEventListener('click', function(){ setMarket('bd'); });
+  document.getElementById('btnINT').addEventListener('click', function(){ setMarket('int'); });
+
+  // estimator
+  var EST = {
+    website: {
+      bd:  { big:'2–3 weeks, one fixed quote.', text:'A focused marketing site with an enquiry flow. You’ll get the scope doc within 48 hours of our call — pages, copy needs, and the exact price in BDT. Payment split: advance to start, balance at launch.' },
+      int: { big:'2–3 weeks, one fixed quote.', text:'A focused marketing site with a lead-capture flow, quoted in USD. Scope doc within 48 hours of our call — pages, integrations, and the exact price. No hourly meter, ever.' }
+    },
+    app: {
+      bd:  { big:'4–6 weeks, Android + iOS.', text:'One Flutter codebase, bKash/Nagad payments and an admin panel included. Scope doc within 48 hours of our call with the fixed BDT quote and the Friday-demo schedule. Store submission handled by the studio.' },
+      int: { big:'4–6 weeks, Android + iOS.', text:'One Flutter codebase, card payments and an admin panel included. Scope doc within 48 hours of our call with the fixed USD quote. Demos land Friday, your morning. Store submission handled by the studio.' }
+    },
+    mvp: {
+      bd:  { big:'3–5 weeks to a testable MVP.', text:'Next.js + Supabase, cut to the smallest version that proves demand. You keep the scope doc either way — including the feature-cut list, which is where the real value is. Fixed BDT quote before build.' },
+      int: { big:'3–5 weeks to a testable MVP.', text:'Next.js + Supabase, cut to the smallest version that proves demand. You keep the scope doc either way — including the feature-cut list. Fixed USD quote before build, async-first with a Friday demo.' }
+    }
+  };
+  var curType='website', curMkt='bd';
+  function renderEst(){
+    var d = EST[curType][curMkt];
+    document.getElementById('estCode').textContent = '$ estimate --type='+curType+' --market='+curMkt;
+    document.getElementById('estBig').textContent = d.big;
+    document.getElementById('estText').textContent = d.text;
+  }
+  document.getElementById('typeChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    curType = b.getAttribute('data-type');
+    this.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
+    renderEst();
+  });
+  document.getElementById('marketChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    curMkt = b.getAttribute('data-mkt');
+    this.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
+    renderEst();
+  });
+
+  // exclusive accordion polyfill for older browsers without native name="faq" support
+  if (!('name' in document.createElement('details'))) {
+    document.querySelectorAll('details[name="faq"]').forEach(function(d){
+      d.addEventListener('toggle', function(){
+        if(d.open){
+          document.querySelectorAll('details[name="faq"]').forEach(function(other){
+            if(other !== d && other.open) other.open = false;
+          });
+        }
+      });
+    });
+  }
+
+  // scroll reveal
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
