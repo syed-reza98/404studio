@@ -8,7 +8,7 @@
 <title>404 Studio — Web & Mobile Apps, Dhaka → Worldwide</title>
 <meta name="description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada. Boring agency not found." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://404studio-zeta.vercel.app/" />
+<link rel="canonical" href="https://404studio-opal.vercel.app/" />
 
 <!-- Browser & OS Theme Color -->
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EA">
@@ -19,15 +19,18 @@
 <meta property="og:site_name" content="404 Studio" />
 <meta property="og:title" content="404 Studio — Web & Mobile Apps, Dhaka → Worldwide" />
 <meta property="og:description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada. Boring agency not found." />
-<meta property="og:url" content="https://404studio-zeta.vercel.app/" />
-<meta property="og:image" content="https://404studio-zeta.vercel.app/og-image.png" />
+<meta property="og:url" content="https://404studio-opal.vercel.app/" />
+<meta property="og:image" content="https://404studio-opal.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="404 Studio — websites, web apps and Flutter apps" />
 <meta property="og:locale" content="en_US" />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="404 Studio — Web & Mobile Apps, Dhaka → Worldwide" />
 <meta name="twitter:description" content="404 Studio builds websites, web apps and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada." />
-<meta name="twitter:image" content="https://404studio-zeta.vercel.app/og-image.png" />
+<meta name="twitter:image" content="https://404studio-opal.vercel.app/og-image.png" />
 
 <!-- Google Fonts Preconnect & Display Swap (Optimized weights) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,9 +43,9 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "404 Studio",
-  "url": "https://404studio-zeta.vercel.app/",
-  "logo": "https://404studio-zeta.vercel.app/logo.png",
-  "image": "https://404studio-zeta.vercel.app/og-image.png",
+  "url": "https://404studio-opal.vercel.app/",
+  "logo": "https://404studio-opal.vercel.app/logo.png",
+  "image": "https://404studio-opal.vercel.app/og-image.png",
   "description": "404 Studio builds websites, web apps, and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada.",
   "email": "afsanchowdhury5@gmail.com",
   "address": {
@@ -104,10 +107,10 @@
     --line-strong: light-dark(rgba(12,12,10,.28), rgba(255,255,255,.22));
     --ink: light-dark(#131311, #F4F3ED);
     --ink-2: light-dark(#55554E, #A7A7A0);
-    --ink-3: light-dark(#8A8A80, #6E6E68);
+    --ink-3: light-dark(#63635B, #909089);
     --lime: light-dark(#BFEF1F, #C8FF2E);
     --lime-ink: light-dark(#131311, #10130A);
-    --orange: light-dark(#E8480F, #FF5C28);
+    --orange: light-dark(#B43808, #FF5C28);
     --radius: 18px;
   }
   @supports not (color: light-dark(#fff, #000)){
@@ -120,7 +123,7 @@
       --line-strong:rgba(255,255,255,.22);
       --ink:#F4F3ED;
       --ink-2:#A7A7A0;
-      --ink-3:#6E6E68;
+      --ink-3:#909089;
       --lime:#C8FF2E;
       --lime-ink:#10130A;
       --orange:#FF5C28;
@@ -135,10 +138,10 @@
         --line-strong:rgba(12,12,10,.28);
         --ink:#131311;
         --ink-2:#55554E;
-        --ink-3:#8A8A80;
+        --ink-3:#63635B;
         --lime:#BFEF1F;
         --lime-ink:#131311;
-        --orange:#E8480F;
+        --orange:#B43808;
       }
     }
   }
@@ -180,10 +183,33 @@
     transform:rotate(-3deg);
   }
   .logo span em{font-style:normal; color:var(--ink-3); font-weight:600}
-  .nav{display:none; gap:26px; font-size:14px; font-weight:600; color:var(--ink-2)}
-  .nav a{text-decoration:none}
-  .nav a:hover{color:var(--ink)}
-  @media(min-width:860px){ .nav{display:flex} }
+  .nav{margin-left:auto}
+  .menu-button{
+    display:grid; place-items:center; width:44px; height:44px; padding:0; cursor:pointer;
+    background:transparent; color:var(--ink); border:1px solid var(--line-strong); border-radius:999px;
+  }
+  .site-menu{
+    position:fixed; inset:66px 12px auto auto; margin:0; padding:8px; list-style:none; min-width:200px;
+    background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:14px;
+    box-shadow:0 16px 40px rgba(0,0,0,.25); font-size:15px; font-weight:700;
+  }
+  .site-menu a{display:block; padding:12px 14px; border-radius:8px; text-decoration:none}
+  .site-menu a:hover{background:var(--surface-2)}
+  .topbar-actions{display:flex; align-items:center; gap:10px}
+  @media(min-width:860px){
+    .nav{margin:0}
+    .menu-button{display:none}
+    .site-menu{
+      position:static; display:flex; gap:26px; min-width:0; padding:0; border:0; box-shadow:none;
+      background:transparent; color:var(--ink-2); font-size:14px; font-weight:600;
+    }
+    .site-menu a{padding:6px 0}
+    .site-menu a:hover{background:transparent; color:var(--ink)}
+  }
+  /* browsers without popover support: no menu on small screens */
+  @supports not selector(:popover-open){
+    @media(max-width:859.98px){ .nav{display:none} }
+  }
   .status-pill{
     display:inline-flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500;
     border:1px solid var(--line-strong); border-radius:999px; padding:7px 12px; white-space:nowrap;
@@ -207,8 +233,8 @@
   .hero-grid{position:relative; z-index:1; display:grid; gap:36px}
   @media(min-width:960px){ .hero-grid{grid-template-columns:1.25fr .9fr; align-items:end} }
   .eyebrow{
-    display:inline-flex; align-items:center; gap:10px; font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em;
-    color:var(--ink-2); border:1px solid var(--line); background:var(--surface); padding:8px 12px; border-radius:999px;
+    display:inline-block; line-height:1.7; text-wrap:balance; font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em;
+    color:var(--ink-2); border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:18px;
   }
   .eyebrow b{color:var(--ink)}
   h1{
@@ -300,6 +326,8 @@
   @media(min-width:768px){ .market-box{padding:40px} }
   .market-box .sec-tag{color:color-mix(in srgb, var(--bg) 60%, transparent)}
   .market-box h2{color:var(--bg)}
+  /* the box inverts the theme, so its orange inverts too */
+  .market-box .sec-tag b{color:light-dark(#FF5C28, #B43808)}
   .toggle{
     display:grid; grid-template-columns:1fr 1fr; width:100%; max-width:380px;
     background:color-mix(in srgb, var(--bg) 10%, transparent);
@@ -394,6 +422,9 @@
   .est-result p{margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.55; font-weight:500}
   .est-result .mono-line{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3)}
 
+  .contact-line{margin:14px 0 0; font-size:14px; font-weight:600; overflow-wrap:anywhere}
+  .contact-line a{user-select:all; display:inline-block; padding:4px 0}
+
   /* faq */
   .faq{display:grid; gap:10px}
   .faq-item{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
@@ -413,15 +444,13 @@
   @media(min-width:768px){ .cta{padding:56px 44px 44px} }
   .cta .mono-tag{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; font-weight:700; opacity:.65}
   .cta h2{font-size:clamp(36px,6.4vw,68px); color:var(--lime-ink); margin-top:14px}
-  .cta p{margin:18px 0 0; font-size:17px; line-height:1.55; font-weight:600; max-width:52ch; opacity:.85}
+  .cta p:not(.contact-line){margin:18px 0 0; font-size:17px; line-height:1.55; font-weight:600; max-width:52ch; opacity:.85}
   .cta-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
   .btn-dark{background:#111208; color:#F4F3ED; text-decoration:none}
   .btn-outline-dark{background:transparent; color:var(--lime-ink); border:2px solid rgba(16,19,10,.4); text-decoration:none}
   .cta-404{position:absolute; right:-16px; bottom:-46px; font-size:200px; font-weight:900; letter-spacing:-.05em; opacity:.12; line-height:1; pointer-events:none}
   footer{padding:30px 0 44px}
   .foot-in{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink-3)}
-  .reveal{opacity:1; transform:none}
-  .reveal.in{opacity:1; transform:none}
 
   @media(max-width:380px){
     .eyebrow{font-size:10.5px; padding:6px 10px}
@@ -432,9 +461,11 @@
     .topbar .status-pill{display:none !important}
     .topbar .logo{font-size:16px}
     .topbar .logo span em{display:none}
-    .topbar .top-cta{font-size:13px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center}
+    .topbar .top-cta{font-size:13px; padding:11px 14px; min-height:44px; display:inline-flex; align-items:center}
     .topbar-in{gap:10px}
   }
+  @media(max-width:420px){ .top-cta .cta-long{display:none} }
+  @media(max-width:339px){ .topbar .logo-text{display:none} }
 </style>
 </head>
 <body>
@@ -446,14 +477,19 @@
       <span class="logo-text">404 STUDIO <em>/ est. Dhaka</em></span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#offers">Offers</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
+      <button class="menu-button" type="button" popovertarget="siteMenu" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="site-menu" id="siteMenu" popover>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
     </nav>
-    <div style="display:flex; align-items:center; gap:10px">
-      <span class="status-pill"><span class="dot"></span> 2 SLOTS OPEN — NOV</span>
-      <a class="top-cta" href="#start">Start a project →</a>
+    <div class="topbar-actions">
+      <span class="status-pill"><span class="dot"></span> 2 SLOTS OPEN — JAN</span>
+      <a class="top-cta" href="#start">Start<span class="cta-long"> a project</span> →</a>
     </div>
   </div>
 </header>
@@ -480,7 +516,7 @@
         </div>
       </div>
 
-      <div class="terminal" aria-label="Terminal showing a typical 404 Studio project run">
+      <div class="terminal" role="figure" aria-label="Terminal showing a typical 404 Studio project run">
         <div class="term-bar">
           <span class="tdot" style="background:#FF5F57"></span>
           <span class="tdot" style="background:#FEBC2E"></span>
@@ -507,7 +543,7 @@
   </div>
 
   <!-- OFFERS -->
-  <section id="offers" class="wrap reveal">
+  <section id="offers" class="wrap">
     <div class="sec-head">
       <div>
         <p class="sec-tag"><b>01</b> — WHAT WE BUILD</p>
@@ -556,11 +592,11 @@
         <div class="offer-meta"><span class="time">⏱ 3–5 WEEKS</span><a href="#start">Scope mine →</a></div>
       </article>
     </div>
-    <p class="sample-note">// SAMPLE DESIGN — final package pricing is set per market after a 30-min scoping call. Fixed quote, always in writing, before any build starts.</p>
+    <p class="sample-note">// Final package pricing is set per market after a 30-min scoping call. Fixed quote, always in writing, before any build starts.</p>
   </section>
 
   <!-- MARKETS -->
-  <section class="wrap reveal">
+  <section class="wrap">
     <div class="market-box">
       <p class="sec-tag"><b>02</b> — TWO MARKETS, ONE STUDIO</p>
       <h2>Same studio.<br>Two home grounds.</h2>
@@ -589,7 +625,7 @@
               <div><div class="city">CLIENTS — EAST</div><div class="place">Toronto, Canada</div></div>
               <div class="time" id="clockToronto">--:--</div>
             </div>
-            <div class="overlap" id="overlapNote">↳ Overlap window: Dhaka evenings = Toronto mornings. That’s when demos and calls happen — planned, not accidental.</div>
+            <div class="overlap" id="overlapNote">↳ You’re on studio time. Calls and demos run on Dhaka hours — same-day replies, no timezone maths at all.</div>
           </div>
         </div>
       </div>
@@ -597,7 +633,7 @@
   </section>
 
   <!-- WORK -->
-  <section id="work" class="wrap reveal">
+  <section id="work" class="wrap">
     <div class="sec-head">
       <div>
         <p class="sec-tag"><b>03</b> — RECEIPTS</p>
@@ -639,7 +675,7 @@
   </section>
 
   <!-- PROCESS -->
-  <section id="process" class="wrap reveal">
+  <section id="process" class="wrap">
     <div class="sec-head">
       <div>
         <p class="sec-tag"><b>04</b> — HOW IT WORKS</p>
@@ -656,7 +692,7 @@
   </section>
 
   <!-- MANIFESTO -->
-  <section class="wrap reveal">
+  <section class="wrap">
     <div class="manifesto">
       <div class="mani-big">
         <p>Most agencies sell you a team and hand you a junior. <span>404 Studio is the opposite trade:</span> fewer projects, one senior builder, and a name that’s a bug report — <span>because we’d rather be found fixing the thing than hiding behind a brand.</span></p>
@@ -669,7 +705,7 @@
   </section>
 
   <!-- ESTIMATOR -->
-  <section class="wrap reveal" id="start">
+  <section class="wrap" id="start">
     <div class="sec-head">
       <div>
         <p class="sec-tag"><b>05</b> — ROUGH SCOPE CHECK</p>
@@ -694,7 +730,8 @@
             <button class="chip" data-mkt="int" aria-pressed="false">US / Canada</button>
           </div>
         </div>
-        <a class="btn btn-lime" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Book the 30-min scoping call →</a>
+        <a class="btn btn-lime enquiry-link" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Book the 30-min scoping call →</a>
+        <p class="contact-line">No mail app? Write to <a href="mailto:afsanchowdhury5@gmail.com">afsanchowdhury5@gmail.com</a></p>
       </div>
       <div class="est-result" aria-live="polite">
         <div class="mono-line" id="estCode">$ estimate --type=website --market=bd</div>
@@ -705,7 +742,7 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="wrap reveal">
+  <section id="faq" class="wrap">
     <div class="sec-head">
       <div>
         <p class="sec-tag"><b>06</b> — REAL QUESTIONS</p>
@@ -738,11 +775,12 @@
     <div class="cta">
       <span class="mono-tag">STATUS: 200 OK — WHEN YOU’RE READY</span>
       <h2>Stop hitting<br>refresh on that idea.</h2>
-      <p>Two project slots for November. One call, one scope doc, one fixed quote. If we’re not the fit, you still keep the doc.</p>
+      <p>Two project slots for January. One call, one scope doc, one fixed quote. If we’re not the fit, you still keep the doc.</p>
       <div class="cta-actions">
-        <a class="btn btn-dark" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Start a project →</a>
+        <a class="btn btn-dark enquiry-link" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Start a project →</a>
         <a class="btn btn-outline-dark" href="#work">Check the receipts first</a>
       </div>
+      <p class="contact-line">Or write to <a href="mailto:afsanchowdhury5@gmail.com">afsanchowdhury5@gmail.com</a></p>
       <div class="cta-404" aria-hidden="true">404</div>
     </div>
   </section>
@@ -763,11 +801,23 @@
     t.innerHTML += t.innerHTML;
   })();
 
+  // menu: a popover only while collapsed
+  (function(){
+    var menu = document.getElementById('siteMenu');
+    if (!menu.showPopover) return;
+    var wide = window.matchMedia('(min-width: 860px)');
+    function sync(){ if (wide.matches) menu.removeAttribute('popover'); else menu.setAttribute('popover', 'auto'); }
+    wide.addEventListener('change', sync); sync();
+    menu.addEventListener('click', function(e){
+      if (e.target.closest('a') && menu.matches('[popover]:popover-open')) menu.hidePopover();
+    });
+  })();
+
   // live clocks — Dhaka & Toronto
   function tick(){
     try{
       var fmt = function(tz){ return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}); };
-      document.getElementById('clockDhaka').textContent = fmt('Asia/Dhaka').format(new Date()) + ' BST';
+      document.getElementById('clockDhaka').textContent = fmt('Asia/Dhaka').format(new Date()) + ' GMT+6';
       document.getElementById('clockToronto').textContent = fmt('America/Toronto').format(new Date()) + ' ET';
     }catch(e){}
   }
@@ -813,11 +863,21 @@
     }
   };
   var curType='website', curMkt='bd';
+  var ENQUIRY_HREF = 'mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry';
+
+  // type: 'website' | 'app' | 'mvp'    market: 'bd' | 'int'
+  function buildEnquiryHref(type, market){
+    // TODO(human): return a mailto: link that carries the visitor's choices into the email
+    return ENQUIRY_HREF;
+  }
+
   function renderEst(){
     var d = EST[curType][curMkt];
     document.getElementById('estCode').textContent = '$ estimate --type='+curType+' --market='+curMkt;
     document.getElementById('estBig').textContent = d.big;
     document.getElementById('estText').textContent = d.text;
+    var href = buildEnquiryHref(curType, curMkt);
+    document.querySelectorAll('.enquiry-link').forEach(function(a){ a.href = href; });
   }
   document.getElementById('typeChips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
@@ -843,16 +903,6 @@
         }
       });
     });
-  }
-
-  // scroll reveal
-  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {threshold:.08});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 </script>
 </body>

@@ -1,3 +1,5 @@
+> **Snapshot from November 2026, kept for history.** The page has changed since, so parts of this report (FAQ markup, breakpoints, contrast, domain) are out of date. Do not copy code from it; `index.html` is the source of truth. The live site is https://404studio-opal.vercel.app.
+
 # 404 Studio — Modern Web & Platform Audit Report
 
 **Target File**: [`index.html`](file:///home/syed/Workspace/404STUDIO/index.html)  
