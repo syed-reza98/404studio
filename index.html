@@ -841,15 +841,15 @@
         <label class="field">Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
         <label class="field">Business name<input name="business" autocomplete="organization" maxlength="100"></label>
         <label class="field">I need a…<select name="project">
-          <option value="website">Business website</option>
-          <option value="app">Mobile app</option>
-          <option value="mvp">Web app / MVP</option>
-          <option value="unsure">Not sure yet</option>
+          <option data-key="website">Business website</option>
+          <option data-key="app">Mobile app</option>
+          <option data-key="mvp">Web app / MVP</option>
+          <option data-key="unsure">Not sure yet</option>
         </select></label>
         <label class="field">My business is in…<select name="market">
-          <option value="bd">Bangladesh</option>
-          <option value="int">US / Canada</option>
-          <option value="other">Somewhere else</option>
+          <option data-key="bd">Bangladesh</option>
+          <option data-key="int">US / Canada</option>
+          <option data-key="other">Somewhere else</option>
         </select></label>
         <label class="field">Preferred call date<input name="date" type="date"></label>
         <label class="field">Preferred time (your time)<select name="time">
@@ -979,11 +979,14 @@
     var error = document.getElementById('bookingError');
     var wait = document.getElementById('bookingWait');
 
+    // match the page's short keys to an option; its full label is the submitted value
+    function pick(select, key){ select.querySelector('[data-key="' + key + '"]').selected = true; }
+
     function open(type){
       if (!done.hidden){ form.reset(); form.hidden = false; done.hidden = true; }
       error.hidden = true;
-      form.elements.project.value = type || curType;
-      form.elements.market.value = curMkt;
+      pick(form.elements.project, type || curType);
+      pick(form.elements.market, curMkt);
       var now = new Date();
       form.elements.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       dialog.showModal();
