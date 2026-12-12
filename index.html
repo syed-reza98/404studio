@@ -857,6 +857,7 @@
       </div>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-lime" type="submit">Send booking request →</button>
+      <p class="booking-note" id="bookingWait" role="status" hidden>Still sending — this can take up to a minute. Please keep this window open.</p>
       <p class="booking-error" id="bookingError" role="alert" hidden></p>
       <p class="booking-note">Your details are emailed to us through FormSubmit and used only to reply to you.</p>
     </form>
@@ -971,6 +972,7 @@
     var done = document.getElementById('bookingDone');
     var error = document.getElementById('bookingError');
     var send = form.querySelector('[type="submit"]');
+    var wait = document.getElementById('bookingWait');
 
     function open(type){
       if (!done.hidden){ form.reset(); form.hidden = false; done.hidden = true; }
@@ -996,7 +998,7 @@
     function fail(data){
       var body = Object.keys(data).filter(function(k){ return k.charAt(0) !== '_' && data[k]; })
         .map(function(k){ return k + ': ' + data[k]; }).join('\n');
-      error.textContent = 'That didn’t send. Your answers are still here — try again, or ';
+      error.textContent = 'We couldn’t confirm that sent. Your answers are still here — try again, or ';
       var mail = document.createElement('a');
       mail.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
       mail.textContent = 'email them to us';
@@ -1016,7 +1018,9 @@
       data.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       send.disabled = true; send.textContent = 'Sending…'; error.hidden = true;
       var abort = new AbortController();
-      var timer = setTimeout(function(){ abort.abort(); }, 15000);
+      // FormSubmit has taken close to a minute to answer; aborting early doesn't stop it sending
+      var timer = setTimeout(function(){ abort.abort(); }, 90000);
+      var slow = setTimeout(function(){ wait.hidden = false; }, 4000);
       fetch('https://formsubmit.co/ajax/' + BOOKING_EMAIL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1030,7 +1034,7 @@
           form.hidden = true; done.hidden = false; done.focus();
         })
         .catch(function(){ fail(data); })
-        .finally(function(){ clearTimeout(timer); send.disabled = false; send.textContent = 'Send booking request →'; });
+        .finally(function(){ clearTimeout(timer); clearTimeout(slow); wait.hidden = true; send.disabled = false; send.textContent = 'Send booking request →'; });
     });
   })();
 
