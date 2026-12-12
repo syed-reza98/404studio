@@ -47,7 +47,7 @@
   "logo": "https://404studio-opal.vercel.app/logo.png",
   "image": "https://404studio-opal.vercel.app/og-image.png",
   "description": "404 Studio builds websites, web apps, and Flutter apps for businesses in Bangladesh and SMBs in the US & Canada.",
-  "email": "afsanchowdhury5@gmail.com",
+  "email": "support@sheratutor.tech",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Dhaka",
@@ -380,12 +380,9 @@
   .case-status.live{border-color:transparent; background:var(--lime); color:var(--lime-ink)}
   .case h3{margin:0; font-size:23px; font-weight:800; letter-spacing:-.02em}
   .case p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.55; font-weight:500; text-wrap:pretty}
+  .case-link{align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; font-weight:800; font-size:14px; text-decoration:underline var(--lime) 2px; text-underline-offset:4px}
   .case-stack{display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:6px}
   .case-stack span{font-family:"JetBrains Mono",monospace; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--ink-2)}
-  .case-visual{border-radius:12px; border:1px solid var(--line); background:var(--bg-2); padding:14px; font-family:"JetBrains Mono",monospace; font-size:12px; line-height:1.7; color:var(--ink-2); overflow:hidden}
-  .case-visual b{color:var(--ink)}
-  .bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:6px}
-  .bar i{display:block; height:100%; background:var(--lime); border-radius:99px}
 
   /* process */
   .steps{display:grid; gap:14px}
@@ -456,6 +453,33 @@
     .eyebrow{font-size:10.5px; padding:6px 10px}
   }
 
+  /* booking modal */
+  .booking{
+    width:min(620px, calc(100% - 24px)); max-height:calc(100dvh - 24px); padding:0; overflow:auto;
+    background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:22px;
+  }
+  .booking::backdrop{background:rgba(0,0,0,.6); backdrop-filter:blur(3px)}
+  html:has(.booking[open]){overflow:hidden}
+  .booking-in{padding:24px 20px}
+  @media(min-width:600px){ .booking-in{padding:32px} }
+  .booking-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px}
+  .booking h2{font-size:26px}
+  .booking-close{flex-shrink:0; width:44px; height:44px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--ink); font-size:22px; cursor:pointer}
+  .fields{display:grid; gap:14px}
+  @media(min-width:600px){ .fields{grid-template-columns:1fr 1fr} .fields .full{grid-column:1/-1} }
+  .field{display:grid; gap:6px; font-size:13px; font-weight:700; min-width:0}
+  .field input, .field select, .field textarea{
+    width:100%; min-width:0; min-height:46px; padding:11px 13px; font:inherit; font-size:16px; font-weight:500;
+    color:var(--ink); background:var(--surface-2); border:1px solid var(--line-strong); border-radius:10px;
+  }
+  .field textarea{min-height:110px; resize:vertical}
+  .hp{position:absolute; left:-9999px}
+  .booking .btn{margin-top:18px; justify-content:center; width:100%}
+  .booking .btn:disabled{opacity:.6; cursor:wait}
+  .booking-note{margin:12px 0 0; font-size:13px; line-height:1.55; color:var(--ink-2); font-weight:500}
+  .booking-error{margin:14px 0 0; font-size:14px; line-height:1.55; font-weight:700; color:var(--orange)}
+  .booking-error a{color:var(--ink)}
+
   /* mobile header — must stay last so it overrides base rules above */
   @media(max-width:760px){
     .topbar .status-pill{display:none !important}
@@ -464,6 +488,7 @@
     .topbar .top-cta{font-size:13px; padding:11px 14px; min-height:44px; display:inline-flex; align-items:center}
     .topbar-in{gap:10px}
   }
+  .top-cta .cta-long{white-space:pre}
   @media(max-width:420px){ .top-cta .cta-long{display:none} }
   @media(max-width:339px){ .topbar .logo-text{display:none} }
 </style>
@@ -489,7 +514,7 @@
     </nav>
     <div class="topbar-actions">
       <span class="status-pill"><span class="dot"></span> 2 SLOTS OPEN — JAN</span>
-      <a class="top-cta" href="#start">Start<span class="cta-long"> a project</span> →</a>
+      <a class="top-cta js-book" href="#start">Start<span class="cta-long"> a project</span> →</a>
     </div>
   </div>
 </header>
@@ -504,7 +529,7 @@
         <h1>Your idea isn’t <span class="strike">missing.</span><br>It just hasn’t <span class="hl">shipped</span> yet.</h1>
         <p class="hero-sub">404 Studio builds <strong>websites, web apps, and Flutter apps</strong> for businesses in Bangladesh and SMBs in the US &amp; Canada. One senior builder, fixed scope, weekly demos — no account-manager telephone game.</p>
         <div class="hero-actions">
-          <a class="btn btn-lime" href="#start">Let us cook — start a project
+          <a class="btn btn-lime js-book" href="#start">Let us cook — start a project
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#work">See what’s shipped ↓</a>
@@ -563,7 +588,7 @@
           <li>WhatsApp &amp; Messenger chat built in</li>
           <li>Google Maps, reviews &amp; basic SEO</li>
         </ul>
-        <div class="offer-meta"><span class="time">⏱ 2–3 WEEKS</span><a href="#start">Scope mine →</a></div>
+        <div class="offer-meta"><span class="time">⏱ 2–3 WEEKS</span><a class="js-book" data-type="website" href="#start">Scope mine →</a></div>
       </article>
 
       <article class="offer featured">
@@ -576,7 +601,7 @@
           <li>Admin panel included</li>
           <li>Play Store + App Store submission handled</li>
         </ul>
-        <div class="offer-meta"><span class="time">⏱ 4–6 WEEKS</span><a href="#start">Scope mine →</a></div>
+        <div class="offer-meta"><span class="time">⏱ 4–6 WEEKS</span><a class="js-book" data-type="app" href="#start">Scope mine →</a></div>
       </article>
 
       <article class="offer">
@@ -589,7 +614,7 @@
           <li>Scope doc you keep either way</li>
           <li>Built to scale past the MVP</li>
         </ul>
-        <div class="offer-meta"><span class="time">⏱ 3–5 WEEKS</span><a href="#start">Scope mine →</a></div>
+        <div class="offer-meta"><span class="time">⏱ 3–5 WEEKS</span><a class="js-book" data-type="mvp" href="#start">Scope mine →</a></div>
       </article>
     </div>
     <p class="sample-note">// Final package pricing is set per market after a 30-min scoping call. Fixed quote, always in writing, before any build starts.</p>
@@ -644,32 +669,35 @@
 
     <div class="work">
       <article class="case">
-        <div class="case-top"><span class="case-tags">CLIENT APP · FLUTTER</span><span class="case-status">IN BUILD</span></div>
-        <h3>Shondhaan — service booking app</h3>
-        <p>A paying client’s Flutter app, built knowledge-first from their existing web platform: real API contracts, auth flow, and business rules extracted before a line of UI was written.</p>
-        <div class="case-visual"><b>scope.lock</b> — API contracts ✓ · auth flow ✓ · gap analysis ✓<div class="bar"><i style="width:72%"></i></div><span style="font-size:11px">build progress — demo builds shared weekly</span></div>
+        <div class="case-top"><span class="case-tags">CLIENT APP · FLUTTER</span><span class="case-status live">● ON GOOGLE PLAY</span></div>
+        <h3>Shondhaan — hyperlocal super-app</h3>
+        <p>A paying client’s app for daily services in Bangladesh: home technicians, groceries, buy &amp; sell, jobs and parcel delivery, in Bangla and English.</p>
         <div class="case-stack"><span>Flutter</span><span>Riverpod</span><span>REST API</span></div>
+        <a class="case-link" href="https://play.google.com/store/apps/details?id=com.shondhaan.app" target="_blank" rel="noopener">View on Google Play ↗</a>
       </article>
 
       <article class="case">
-        <div class="case-top"><span class="case-tags">PRODUCT · AI / ED-TECH</span><span class="case-status live">● LIVE BUILD</span></div>
+        <div class="case-top"><span class="case-tags">PRODUCT · AI / ED-TECH</span><span class="case-status live">● LIVE SITE</span></div>
         <h3>SheraTutor — AI board examiner</h3>
-        <p>An AI tutoring platform for Bangladeshi students: RAG over the national curriculum, Bangla maths fine-tuning, and a study-material playground. Built and run by the studio’s founder as co-founder &amp; CEO.</p>
+        <p>Students photograph handwritten exam scripts and get step-by-step marking against NCTB rubrics, in Bangla and English. Built and run by the studio’s founder as co-founder &amp; CEO.</p>
         <div class="case-stack"><span>Next.js</span><span>Supabase</span><span>RAG</span><span>Bangla LLM</span></div>
+        <a class="case-link" href="https://www.sheratutor.tech" target="_blank" rel="noopener">Visit sheratutor.tech ↗</a>
       </article>
 
       <article class="case">
-        <div class="case-top"><span class="case-tags">PRODUCT · LIVE COMMERCE</span><span class="case-status live">● LIVE BUILD</span></div>
-        <h3>LiveSold — live-selling copilot</h3>
-        <p>A copilot for Facebook live sellers: comment orders parsed in real time, stock tallies, payment links, and courier exports for Steadfast, Pathao, and RedX.</p>
-        <div class="case-stack"><span>Next.js</span><span>Meta API</span><span>Supabase</span><span>Realtime</span></div>
+        <div class="case-top"><span class="case-tags">PRODUCT · E-COMMERCE SAAS</span><span class="case-status live">● LIVE DEMO</span></div>
+        <h3>StormCom — online store platform</h3>
+        <p>A multi-tenant platform for running an online shop: orders, inventory, bKash and SSLCommerz payments, and courier dispatch to Pathao, Steadfast and RedX.</p>
+        <div class="case-stack"><span>Next.js</span><span>Multi-tenant</span><span>bKash</span><span>SSLCommerz</span></div>
+        <a class="case-link" href="https://stormcomui-zeta.vercel.app/" target="_blank" rel="noopener">Open StormCom ↗</a>
       </article>
 
       <article class="case">
-        <div class="case-top"><span class="case-tags">PRODUCT · ERP</span><span class="case-status">IN BUILD</span></div>
-        <h3>Print OS — print-shop ERP</h3>
-        <p>An ERP-style operations app for a printing business: work orders, billing, and delivery tracking — born from running the real thing on paper and spreadsheets first.</p>
-        <div class="case-stack"><span>TypeScript</span><span>Next.js</span><span>Appwrite</span></div>
+        <div class="case-top"><span class="case-tags">COMMUNITY · OPEN SOURCE</span><span class="case-status live">● LIVE SITE</span></div>
+        <h3>CodeStorm Hub — open-source collective</h3>
+        <p>A community of developers and researchers. The hub collects its web projects across courier, hospitality, services and e-commerce.</p>
+        <div class="case-stack"><span>Open source</span><span>Web</span></div>
+        <a class="case-link" href="https://codestorm-hub.github.io/" target="_blank" rel="noopener">Visit CodeStorm Hub ↗</a>
       </article>
     </div>
   </section>
@@ -730,8 +758,8 @@
             <button class="chip" data-mkt="int" aria-pressed="false">US / Canada</button>
           </div>
         </div>
-        <a class="btn btn-lime enquiry-link" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Book the 30-min scoping call →</a>
-        <p class="contact-line">No mail app? Write to <a href="mailto:afsanchowdhury5@gmail.com">afsanchowdhury5@gmail.com</a></p>
+        <a class="btn btn-lime js-book" href="mailto:support@sheratutor.tech?subject=404%20Studio%20—%20project%20enquiry">Book the 30-min scoping call →</a>
+        <p class="contact-line">Or <a href="https://wa.me/message/N3RW7KKEWYSCM1" target="_blank" rel="noopener">chat on WhatsApp</a> · <a href="mailto:support@sheratutor.tech">support@sheratutor.tech</a></p>
       </div>
       <div class="est-result" aria-live="polite">
         <div class="mono-line" id="estCode">$ estimate --type=website --market=bd</div>
@@ -768,7 +796,7 @@
       </details>
       <details class="faq-item" name="faq">
         <summary class="faq-q"><span>Why should I trust a studio named after an error?</span><span class="plus" aria-hidden="true">+</span></summary>
-        <div class="faq-a">Fair question. Because the receipts are on this page: a paying client app in build, and three products the founder built and runs himself. Start with the smallest offer, judge the Friday demos, and let the work argue.</div>
+        <div class="faq-a">Fair question. Because the receipts are on this page: a client app you can install from Google Play, and live products you can click through. Start with the smallest offer, judge the Friday demos, and let the work argue.</div>
       </details>
     </div>
 
@@ -777,10 +805,11 @@
       <h2>Stop hitting<br>refresh on that idea.</h2>
       <p>Two project slots for January. One call, one scope doc, one fixed quote. If we’re not the fit, you still keep the doc.</p>
       <div class="cta-actions">
-        <a class="btn btn-dark enquiry-link" href="mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry">Start a project →</a>
+        <a class="btn btn-dark js-book" href="mailto:support@sheratutor.tech?subject=404%20Studio%20—%20project%20enquiry">Start a project →</a>
+        <a class="btn btn-outline-dark" href="https://wa.me/message/N3RW7KKEWYSCM1" target="_blank" rel="noopener">Chat on WhatsApp</a>
         <a class="btn btn-outline-dark" href="#work">Check the receipts first</a>
       </div>
-      <p class="contact-line">Or write to <a href="mailto:afsanchowdhury5@gmail.com">afsanchowdhury5@gmail.com</a></p>
+      <p class="contact-line">Or write to <a href="mailto:support@sheratutor.tech">support@sheratutor.tech</a></p>
       <div class="cta-404" aria-hidden="true">404</div>
     </div>
   </section>
@@ -793,6 +822,50 @@
     <span>BUILT BY THE STUDIO, OBVIOUSLY</span>
   </div>
 </footer>
+
+<dialog class="booking" id="booking" aria-labelledby="bookingTitle">
+  <div class="booking-in">
+    <div class="booking-head">
+      <h2 id="bookingTitle">Book a 30-min scoping call</h2>
+      <button class="booking-close" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="bookingForm">
+      <div class="fields">
+        <label class="field">Your name *<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="field">Email *<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label class="field">Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label class="field">Business name<input name="business" autocomplete="organization" maxlength="100"></label>
+        <label class="field">I need a…<select name="project">
+          <option value="website">Business website</option>
+          <option value="app">Mobile app</option>
+          <option value="mvp">Web app / MVP</option>
+          <option value="unsure">Not sure yet</option>
+        </select></label>
+        <label class="field">My business is in…<select name="market">
+          <option value="bd">Bangladesh</option>
+          <option value="int">US / Canada</option>
+          <option value="other">Somewhere else</option>
+        </select></label>
+        <label class="field">Preferred call date<input name="date" type="date"></label>
+        <label class="field">Preferred time (your time)<select name="time">
+          <option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
+        </select></label>
+        <label class="field full">When do you want to start?<select name="start">
+          <option>As soon as possible</option><option>Within 1–2 months</option><option>In 3 months or later</option><option>Just exploring</option>
+        </select></label>
+        <label class="field full">What are we building? *<textarea name="details" required minlength="10" maxlength="2000"></textarea></label>
+      </div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-lime" type="submit">Send booking request →</button>
+      <p class="booking-error" id="bookingError" role="alert" hidden></p>
+      <p class="booking-note">Your details are emailed to us through FormSubmit and used only to reply to you.</p>
+    </form>
+    <div id="bookingDone" role="status" tabindex="-1" hidden>
+      <p><strong>Request sent.</strong> We’ll reply by email to confirm a call time.</p>
+      <p class="booking-note">Want to talk sooner? <a href="https://wa.me/message/N3RW7KKEWYSCM1" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+    </div>
+  </div>
+</dialog>
 
 <script>
   // duplicate marquee content for seamless loop
@@ -863,21 +936,11 @@
     }
   };
   var curType='website', curMkt='bd';
-  var ENQUIRY_HREF = 'mailto:afsanchowdhury5@gmail.com?subject=404%20Studio%20—%20project%20enquiry';
-
-  // type: 'website' | 'app' | 'mvp'    market: 'bd' | 'int'
-  function buildEnquiryHref(type, market){
-    // TODO(human): return a mailto: link that carries the visitor's choices into the email
-    return ENQUIRY_HREF;
-  }
-
   function renderEst(){
     var d = EST[curType][curMkt];
     document.getElementById('estCode').textContent = '$ estimate --type='+curType+' --market='+curMkt;
     document.getElementById('estBig').textContent = d.big;
     document.getElementById('estText').textContent = d.text;
-    var href = buildEnquiryHref(curType, curMkt);
-    document.querySelectorAll('.enquiry-link').forEach(function(a){ a.href = href; });
   }
   document.getElementById('typeChips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
@@ -891,6 +954,85 @@
     this.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
     renderEst();
   });
+
+  // booking modal — links keep their href as the fallback without <dialog> support
+  var BOOKING_EMAIL = 'support@sheratutor.tech';
+
+  // data: { name, email, phone, business, project, market, date, time, start, details }
+  function bookingSubject(data){
+    // TODO(human): write a subject line that lets you sort leads from the inbox list
+    return '404 Studio booking — ' + data.name;
+  }
+
+  (function(){
+    var dialog = document.getElementById('booking');
+    if (!dialog.showModal) return;
+    var form = document.getElementById('bookingForm');
+    var done = document.getElementById('bookingDone');
+    var error = document.getElementById('bookingError');
+    var send = form.querySelector('[type="submit"]');
+
+    function open(type){
+      if (!done.hidden){ form.reset(); form.hidden = false; done.hidden = true; }
+      error.hidden = true;
+      form.elements.project.value = type || curType;
+      form.elements.market.value = curMkt;
+      var now = new Date();
+      form.elements.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dialog.showModal();
+    }
+    document.addEventListener('click', function(e){
+      var trigger = e.target.closest('.js-book');
+      if (!trigger) return;
+      e.preventDefault();
+      open(trigger.getAttribute('data-type'));
+    });
+    dialog.querySelector('.booking-close').addEventListener('click', function(){ dialog.close(); });
+    // a click that starts and ends on the backdrop closes; a text drag does not
+    var downOnBackdrop = false;
+    dialog.addEventListener('mousedown', function(e){ downOnBackdrop = e.target === dialog; });
+    dialog.addEventListener('click', function(e){ if (downOnBackdrop && e.target === dialog) dialog.close(); });
+
+    function fail(data){
+      var body = Object.keys(data).filter(function(k){ return k.charAt(0) !== '_' && data[k]; })
+        .map(function(k){ return k + ': ' + data[k]; }).join('\n');
+      error.textContent = 'That didn’t send. Your answers are still here — try again, or ';
+      var mail = document.createElement('a');
+      mail.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+      mail.textContent = 'email them to us';
+      var wa = document.createElement('a');
+      wa.href = 'https://wa.me/message/N3RW7KKEWYSCM1'; wa.target = '_blank'; wa.rel = 'noopener';
+      wa.textContent = 'message us on WhatsApp';
+      error.append(mail, ' or ', wa, '.');
+      error.hidden = false;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (send.disabled) return;
+      var data = Object.fromEntries(new FormData(form));
+      data._subject = bookingSubject(data);
+      data._template = 'table';
+      data.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      send.disabled = true; send.textContent = 'Sending…'; error.hidden = true;
+      var abort = new AbortController();
+      var timer = setTimeout(function(){ abort.abort(); }, 15000);
+      fetch('https://formsubmit.co/ajax/' + BOOKING_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data),
+        signal: abort.signal
+      })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(res){
+          // FormSubmit answers 200 with success:"false" until the address is activated
+          if (String(res.success) !== 'true') throw new Error(res.message);
+          form.hidden = true; done.hidden = false; done.focus();
+        })
+        .catch(function(){ fail(data); })
+        .finally(function(){ clearTimeout(timer); send.disabled = false; send.textContent = 'Send booking request →'; });
+    });
+  })();
 
   // exclusive accordion polyfill for older browsers without native name="faq" support
   if (!('name' in document.createElement('details'))) {
